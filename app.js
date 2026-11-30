@@ -1,4 +1,14 @@
 
+import { db, auth } from "./firebase-config.js";
+
+import {
+  collection,
+  addDoc,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+console.log("APNI CHOICE STORE Firebase connected!");
+
 const products = [
   { id: 1, name: "Classic Oversized T-Shirt", price: 499, category: "Men", icon: "👕" },
   { id: 2, name: "Premium Casual Shirt", price: 799, category: "Men", icon: "👔" },
@@ -19,11 +29,14 @@ const searchInput = document.querySelector("#searchInput");
 function renderProducts() {
   if (!productGrid) return;
 
-  const search = searchInput ? searchInput.value.toLowerCase() : "";
+  const search = searchInput
+    ? searchInput.value.toLowerCase()
+    : "";
 
   const filtered = products.filter(product => {
     const matchesCategory =
-      activeCategory === "All" || product.category === activeCategory;
+      activeCategory === "All" ||
+      product.category === activeCategory;
 
     const matchesSearch =
       product.name.toLowerCase().includes(search);
@@ -67,7 +80,11 @@ function addToCart(id) {
 }
 
 function saveCart() {
-  localStorage.setItem("apniChoiceCart", JSON.stringify(cart));
+  localStorage.setItem(
+    "apniChoiceCart",
+    JSON.stringify(cart)
+  );
+
   renderCart();
 }
 
@@ -75,9 +92,14 @@ function renderCart() {
   const cartContent = document.querySelector("#cartItems");
   const cartCount = document.querySelector("#cartCount");
 
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalItems = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
 
-  if (cartCount) cartCount.textContent = totalItems;
+  if (cartCount) {
+    cartCount.textContent = totalItems;
+  }
 
   if (cartContent) {
     cartContent.innerHTML = cart.map(item => `
@@ -92,7 +114,8 @@ function renderCart() {
     `).join("");
 
     const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
+      (sum, item) => sum + item.price * item.quantity,
+      0
     );
 
     cartContent.innerHTML += `<h3>Total: ₹${total}</h3>`;
@@ -117,22 +140,33 @@ function removeFromCart(id) {
   saveCart();
 }
 
+// Make functions available to HTML buttons
+window.addToCart = addToCart;
+window.changeQuantity = changeQuantity;
+window.removeFromCart = removeFromCart;
+
+// Category filters
 document.querySelectorAll(".filters button").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".filters button").forEach(btn =>
-      btn.classList.remove("active")
-    );
+    document.querySelectorAll(".filters button").forEach(btn => {
+      btn.classList.remove("active");
+    });
 
     button.classList.add("active");
-    activeCategory = button.dataset.category || button.textContent.trim();
+
+    activeCategory =
+      button.dataset.category || button.textContent.trim();
+
     renderProducts();
   });
 });
 
+// Search
 if (searchInput) {
   searchInput.addEventListener("input", renderProducts);
 }
 
+// Cart panel
 const cartPanel = document.querySelector(".cart-panel");
 
 document.querySelectorAll("#cartBtn, .cart-button").forEach(button => {
@@ -149,6 +183,7 @@ if (closeCart) {
   });
 }
 
+// Checkout
 const checkoutBtn = document.querySelector("#checkoutBtn");
 
 if (checkoutBtn) {
@@ -158,21 +193,12 @@ if (checkoutBtn) {
       return;
     }
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
+    alert(
+      "Your cart is ready! Online checkout will be connected in the next step."
     );
-
-    let message = "Hello! I want to place an order:%0A";
-
-    cart.forEach(item => {
-      message += `%0A${item.name} x ${item.quantity} = ₹${item.price * item.quantity}`;
-    });
-
-    message += `%0A%0ATotal: ₹${total}`;
-
-    alert("Cart ready! WhatsApp checkout will be connected after adding your store support number.");
   });
 }
 
 renderProducts();
 renderCart();
+
