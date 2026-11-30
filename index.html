@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APNI CHOICE STORE | Your Style, Your Choice</title>
+  <meta name="description" content="Discover everyday fashion and beauty at APNI CHOICE STORE.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">APNI CHOICE <span>STORE</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#beauty">Beauty</a>
+  </nav>
+  <div class="header-actions">
+    <button id="searchBtn">Search</button>
+    <button id="cartBtn">Bag (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p>YOUR EVERYDAY STYLE DESTINATION</p>
+      <h1>Find your style.<br><i>Make it yours.</i></h1>
+      <p>Fashion and beauty, all in one place. Discover something you love.</p>
+      <a href="#shop" class="shop-btn">SHOP NOW →</a>
+    </div>
+    <div class="hero-image">
+      <div class="hero-text">YOUR<br>STYLE<br>YOUR<br>CHOICE.</div>
+    </div>
+  </section>
+
+  <section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+      <a href="#shop" class="category men" data-category="Men">
+        <span>01</span><h3>Men's Fashion</h3><p>EXPLORE →</p>
+      </a>
+      <a href="#shop" class="category women" data-category="Women">
+        <span>02</span><h3>Women's Fashion</h3><p>EXPLORE →</p>
+      </a>
+      <a href="#shop" class="category beauty" data-category="Beauty">
+        <span>03</span><h3>Beauty & Cosmetics</h3><p>EXPLORE →</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="products" id="shop">
+    <div class="section-title">
+      <div><p>OUR COLLECTION</p><h2>Featured Products</h2></div>
+      <input type="search" id="searchInput" placeholder="Search products...">
+    </div>
+    <div class="filters">
+      <button class="active" data-filter="All">All</button>
+      <button data-filter="Men">Men</button>
+      <button data-filter="Women">Women</button>
+      <button data-filter="Beauty">Beauty</button>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <p>Loading products...</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <p>WELCOME TO APNI CHOICE STORE</p>
+    <h2>Your Style,<br><i>Your Choice.</i></h2>
+    <p>Discover fashion and beauty that feels like you.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="#" class="logo">APNI CHOICE <span>STORE</span></a>
+  <p>Your Style, Your Choice.</p>
+  <p>© 2026 APNI CHOICE STORE. All rights reserved.</p>
+</footer>
+
+<div id="cartPanel" class="cart-panel">
+  <button id="closeCart">Close ×</button>
+  <h2>Your Shopping Bag</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal">Total: ₹0</h3>
+  <button id="checkoutBtn">Continue to Order</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
